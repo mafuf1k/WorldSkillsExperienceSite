@@ -1,0 +1,42 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Отзыв
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <article class="article">
+        <h2 align="center">{{article.title|escape}}</h2>
+        <p align="justify">{{article.article_text_1|linebreaks|escape}}</p>
+        {% if article.photo_1 %}
+            <center>
+                <img width="40%" height="40%" src="{{article.photo_1.url}}">
+            </center>
+        {% endif %}
+                    {% if article.article_text_2 %}
+            <p>{{article.article_text_2|linebreaks|escape}}</p>
+        {% endif %}
+        {% if article.photo_2 %}
+            <center>
+                <img width="40%" height="40%" src="{{article.photo_2.url}}">
+            </center>
+        {% endif %}
+        {% if article.article_text_3 %}
+            <p>{{article.article_text_3|linebreaks|escape}}</p>
+        {% endif %}
+        {% if article.photo_3 %}
+            <center>
+                <img width="40%" height="40%" src="{{article.photo_3.url}}">
+            </center>
+        {% endif %}
+        {% if article.article_text_4 %}
+            <p>{{article.article_text_4|linebreaks|escape}}</p>
+        {% endif %}
+        <h4>Автор: {{article.author_first_name|escape}} {{article.author_last_name|escape}}</h4>
+        <h4>Опубликовано: {{article.date|date:"d.m.Y в H:i"}}</h4>
+    </article>
+</div>
+
+{% endblock %}

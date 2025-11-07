@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Вход
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <table>
+        <tr>
+            <form method="post">
+            {% csrf_token %}
+            {{form}}
+            <td colspan="2" align="center"><button type="submit" class="btn btn-warning rounded-pill px-3">Вход</button></td>
+            </form>
+        </tr>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Редактировние отзыва
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>Редактировние отзыва</h1>
+  <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form}}
+        <button class="btn btn-warning rounded-pill px-3" type="submit">Сохранить</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible", content="ie=edge">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div style="background-image:url('https://github.com/mafuf1k/images/blob/main/%D1%82%D0%B5%D0%BB%D0%BE2.jpg?raw=true')">
+    <div class="container py-3" >
+      <header >
+        <div class="d-flex flex-column flex-md-row align-items-center pb-3 mb-4 border-bottom">
+          <a href="/" class="d-flex align-items-center link-body-emphasis text-decoration-none">
+            <img src="https://raw.githubusercontent.com/mafuf1k/images/28464577b423ba051d010dc7a4327f10ef6d87fc/IMG_6762%203.svg" width="70px" height="70px">
+            <img src="https://raw.githubusercontent.com/mafuf1k/images/d68b6e4596fbfffb6ccc576804cfc699a8702eff/IMG_6762%204.svg" width="200px" height="70px">
+          </a>
+
+
+          <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto">
+            {% if request.user.is_authenticated %}
+                <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'logout' %}">Выйти</a>
+                <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'profile' %}">Профиль</a>
+            {% else %}
+                <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'login' %}">Войти</a>
+                <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'sign_up' %}">Регистрация</a>
+            {% endif %}
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'home' %}">Главная</a>
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'about' %}">О нас</a>
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'forum' %}">Форум</a>
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{% url 'materials' %}">Материалы</a>
+          </nav>
+        </div>
+      </header>
+    </div>
+</div>
+
+
+
+<div>
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

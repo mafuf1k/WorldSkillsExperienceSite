@@ -1,0 +1,117 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Главная
+{% endblock %}
+
+{% block content %}
+
+<div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel" data-bs-theme="light">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div id="carouselExampleFade" class="carousel slide carousel-fade">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://github.com/mafuf1k/images/blob/main/1.PNG?raw=true" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+          <img src="https://github.com/mafuf1k/images/blob/main/2.PNG?raw=true" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+          <img src="https://github.com/mafuf1k/images/blob/main/4.PNG?raw=true" class="d-block w-100" alt="...">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Предыдущий</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Следующий</span>
+      </button>
+    </div>
+</div>
+
+<!-- START THE FEATURETTES -->
+<div style="background-image:url('https://github.com/mafuf1k/images/blob/main/fonn.jpg?raw=true')">
+<div class="container marketing" >
+    <hr class="featurette-divider">
+
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1">Что такое УЖЦ/УП?</h2>
+        <p class="lead">УЖЦ/УП — компетенция чемпионата профессионального мастерства,
+            в которой вы соревнуетесь с другими командами, состоящими из 6 человек,
+            в умении разрабатывать изделия по критериям технического задания,
+            а также в организации и развитии производства, придуманного вами изделия.</p>
+      </div>
+      <div class="col-md-5">
+        <img src="https://github.com/mafuf1k/images/blob/main/2024-02-01%2001.01.28.jpg?raw=true" class="d-block w-100" alt="...">
+      </div>
+    </div>
+
+    <hr class="featurette-divider">
+
+    <div class="row featurette">
+      <div class="col-md-7 order-md-2">
+        <h2 class="featurette-heading fw-normal lh-1">Что дают соревнования в компетенции УЖЦ/УП?</h2>
+        <p class="lead">
+            В первую очередь,  вы пробуете себя в роли управленца.
+            Также в процессе работы над проектом вы получаете  знания и навыки работы в команде,
+            нахождения  в себе сильных и слабых сторон, распределения времени и борьбы со стрессом.
+        </p>
+      </div>
+      <div class="col-md-5 order-md-1">
+        <img src="https://github.com/mafuf1k/images/blob/main/2024-02-01%2000.55.53.jpg?raw=true" class="d-block w-100" alt="...">
+      </div>
+    </div>
+
+    <hr class="featurette-divider">
+
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1">А что будет после соревнований?</h2>
+        <p class="lead">
+            Во-первых, этапов в конкурсе два: региональный и межрегиональный.
+            Во-вторых, некоторые ВУЗы дают за взятие призовых мест на чемпионате дополнительные баллы при поступлении.
+            И, в-третьих, вы уже точно можете сказать, будете ли вы связывать своё будущее с этой профессией,
+            так как технические задания составляют сами работодатели и всё, что происходит на соревнованиях,
+            ярко отражает суть той или иной профессии.
+        </p>
+      </div>
+      <div class="col-md-5">
+        <img src="https://github.com/mafuf1k/images/blob/main/2024-02-01%2000.56.11.jpg?raw=true" class="d-block w-100" alt="...">
+      </div>
+    </div>
+
+    <hr class="featurette-divider">
+
+    <!-- /END THE FEATURETTES -->
+
+</div><!-- /.container -->
+</div>
+<div class="container">
+  <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+    <div class="col-md-4 d-flex align-items-center">
+      <a href="{% url 'home' %}" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
+        <svg class="bi" width="30" height="24">
+            <img src="https://raw.githubusercontent.com/mafuf1k/images/28464577b423ba051d010dc7a4327f10ef6d87fc/IMG_6762%203.svg" width="70px" height="70px">
+        </svg>
+      </a>
+      <span class="mb-3 mb-md-0 text-body-secondary">© 2023 "Профессионалы"</span>
+    </div>
+
+    <div class="col-md-4 d-flex align-items-right">
+        <span class="mb-3 mb-md-0 text-body-secondary">По вопросам пишите:
+            <a href="#" class="link-warning">
+                ne-slaboe-zveno@yandex.ru
+            </a>
+        </span>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+

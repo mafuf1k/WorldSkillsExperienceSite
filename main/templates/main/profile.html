@@ -1,0 +1,41 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Профиль
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h3>Здесь собраны ваши отзывы и материлы</h3>
+    {% if articles %}
+        {% for i in articles %}
+            {% if i.author == request.user %}
+                <div class="alert alert-warning mt-2">
+                <p><a href="/forum/{{i.id}}" class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover"><h5>{{i.title}}</h5></a>
+                    <br>Дата публикации: {{i.date|date:"d.m.Y"}}<br>
+                    Автор: {{i.author_first_name}} {{i.author_last_name}}<br>
+                    Этап: {{i.stage}} {{i.stage_date}}<br>
+                </p>
+            </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>Что-то случилось с базой данных</p>
+    {% endif %}
+
+    {% if materials %}
+        {% for i in materials %}
+            {% if i.author == request.user %}
+                <div class="alert alert-warning mt-2">
+                    <p><a href="{{i.material.url}}" class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover">
+                    <h5>{{i.name}}</h5></a> Дата публикации: {{i.date|date:"d.m.Y"}} Автор: {{i.author_first_name}} {{i.author_last_name}} <a href="materials/update/{{i.id}}" class="link-warning">редактировать</a> <a href="materials/delete/{{i.id}}" class="link-warning">удалить</a></p>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>Что-то случилось с базой данных</p>
+    {% endif %}    
+</div>
+
+{% endblock %}

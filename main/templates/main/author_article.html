@@ -1,0 +1,67 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Ваш отзыв
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <article class="article">
+        <table align="center">
+            <tr>
+                <td width="90%"><a class="btn btn-warning rounded-pill px-3" href="/forum/update/{{article.id}}">редактировать</a></td>
+                <td><td><button type="button" class="btn btn-warning rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#exampleModal">удалить</button></td>
+            </tr>
+        </table>
+       <h2 align="center">{{article.title|escape}}</h2>
+       <p align="justify">{{article.article_text_1|linebreaks|escape}}</p>
+        {% if article.photo_1 %}
+            <center>
+                <img width="40%" height="40%" src="{{article.photo_1.url}}">
+            </center>
+        {% endif %}
+        {% if article.article_text_2 %}
+            <p>{{article.article_text_2|linebreaks|escape}}</p>
+        {% endif %}
+        {% if article.photo_2 %}
+            <center>
+                <img width="40%" height="40%" src="{{article.photo_2.url}}">
+            </center>
+        {% endif %}
+        {% if article.article_text_3 %}
+            <p>{{article.article_text_3|linebreaks|escape}}</p>
+        {% endif %}
+        {% if article.photo_3 %}
+            <center>
+                <img width="40%" height="40%" src="{{article.photo_3.url}}">
+            </center>
+        {% endif %}
+        {% if article.article_text_4 %}
+            <p>{{article.article_text_4|linebreaks|escape}}</p>
+        {% endif %}
+        <h4>Автор: {{article.author_first_name|escape}} {{article.author_last_name|escape}}</h4>
+        <h4>Опубликовано: {{article.date|date:"d.m.Y в H:i"}}</h4>
+    </article>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Вы точно хотите удалить отзыв?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <article class="article">    
+                    <table align="center">
+                        <tr>
+                            <td width="85%"><a href="/forum/delete/{{article.id}}">Да</a></td>
+                            <td><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Нет</button></td>
+                        </tr>
+                    </table>
+                </article>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+</div>
+
+{% endblock %}
